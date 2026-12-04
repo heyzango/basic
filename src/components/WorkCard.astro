@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Visual from './Visual.astro';
+interface Props { entry: CollectionEntry<'work'>; ratio: string; class?: string }
+const { entry, ratio, class: cls = '' } = Astro.props;
+const d = entry.data;
+---
+<a class:list={['card', cls]} href={`/work/${entry.id}/`} data-cat={d.status === 'in-progress' ? 'progress' : d.category}>
+  {d.cover
+    ? <div class:list={['media', ratio]}><img src={d.cover} alt={d.coverAlt ?? ''} loading="lazy" decoding="async" /></div>
+    : <Visual variant={d.visual} ratio={ratio} />}
+  <div class="card__cap"><span><span class="card__name">{d.client}</span> <span class="muted">— {d.short}</span></span><span class="card__tag">({d.tag})</span></div>
+</a>

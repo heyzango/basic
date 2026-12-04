@@ -1,0 +1,19 @@
+{
+  "intro": "Speed comes from deciding early. We reduce a brief to its basic shapes — audience, message, structure, system — then design and engineer in the same sprints.",
+  "principles": [
+    { "name": "Human creativity", "line": "People make every decision that matters: what to say, what to cut, how it should feel." },
+    { "name": "AI precision", "line": "AI takes the repetitive work — variations, content wrangling, QA — so the team spends its time on judgment." },
+    { "name": "Zero compromise", "line": "Speed never comes out of craft. Every release is reviewed by the people who designed it." }
+  ],
+  "stages": [
+    { "no": "01", "name": "Frame", "visual": "frame", "line": "The brief becomes a problem statement the team signs off. Audience, goal, constraints and the date — agreed before any design.", "out": "Signed brief and scope" },
+    { "no": "02", "name": "Shape", "visual": "shape", "line": "Content, flows and system are decided before any style. Structure first, so every later decision has something to stand on.", "out": "Sitemap, flows, system foundations" },
+    { "no": "03", "name": "Design + Build", "visual": "build", "line": "Designers and engineers work in the same sprints. AI takes the repetitive work; people take every decision.", "out": "Reviewed screens and working code, every sprint" },
+    { "no": "04", "name": "Launch + Measure", "visual": "launch", "line": "Shipped, then measured against the goal agreed in Frame — and improved from there.", "out": "Live product and a results report" }
+  ],
+  "models": [
+    { "name": "Startups", "line": "Brand and product, designed and built from 0→1." },
+    { "name": "Mid-sized companies", "line": "Websites, systems and rebuilds that have to scale." },
+    { "name": "Design agencies", "line": "Senior design and engineering capacity, under your name." }
+  ]
+}

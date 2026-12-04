@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import Visual from '../components/Visual.astro';
+import Cta from '../components/Cta.astro';
+import site from '../data/site.json';
+import s from '../data/studio.json';
+---
+<Base title="Studio" active="studio" description={s.statement}>
+  <section class="sec--first">
+    <div class="wrap grid" style="row-gap:48px">
+      <p class="label">Studio<br /><span class="muted">About</span></p>
+      <h1 class="h1">{s.statement}</h1>
+      <div style="grid-column:1 / 13"><Visual variant="studio" ratio="r-219" label="BASICSHAPES" /></div>
+      <div style="grid-column:4 / 7"><p class="muted">Studio</p><p style="margin-top:4px">{site.studio.line1}<br />{site.studio.line2}</p></div>
+      <div style="grid-column:7 / 10"><p class="muted">Also</p><p style="margin-top:4px">USA<br />{site.studio.usa}</p></div>
+      <div style="grid-column:10 / 13"><p class="muted">Practice</p><p style="margin-top:4px">{site.meta.practice}<br />15+ years</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap grid" style="row-gap:28px">
+      <p class="label">01<br /><span class="muted">Belief</span></p>
+      <blockquote class="h2">“{s.quote.text}”</blockquote>
+      <p class="muted" style="grid-column:4 / 12;font-size:13px">— {s.quote.by}</p>
+    </div>
+  </section>
+
+  <section class="sec" id="team">
+    <div class="wrap grid stack-56">
+      <p class="label">02<br /><span class="muted">Team</span></p>
+      <h2 class="h2">Senior designers and engineers, working across India and the USA.</h2>
+      {s.team.map((t) => (
+        <div class="span3">
+          {t.photo ? <div class="media r-45"><img src={t.photo} alt={t.name} loading="lazy" /></div> : <div class="ph r-45">[ Portrait ]</div>}
+          <p style="margin-top:10px;font-size:13px">{t.name}<br /><span class="muted">{t.role}</span></p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap grid stack-40">
+      <p class="label">03<br /><span class="muted">Clients</span></p>
+      <ul class="body cols-3" style="columns:3;column-gap:16px;font-size:16px">{s.clients.map((c) => <li class="rule--soft" style="padding:8px 0;break-inside:avoid">{c}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="sec" id="careers">
+    <div class="wrap grid stack-24">
+      <p class="label">04<br /><span class="muted">Careers</span></p>
+      <h2 class="h2">{s.careers.headline}</h2>
+      <p class="body rule--soft muted" style="margin-top:24px;padding-top:12px;font-size:13px">{s.careers.roles} · <a class="ulink" href="/contact/" style="color:var(--ink)">Write to us →</a></p>
+    </div>
+  </section>
+  <Cta />
+</Base>

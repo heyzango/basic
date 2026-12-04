@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Visual from '../components/Visual.astro';
+import Cta from '../components/Cta.astro';
+import a from '../data/approach.json';
+---
+<Base title="How We Work" active="approach" description="Find the shape first. Then build it fast — the BASICSHAPES approach.">
+  <section class="sec--first">
+    <div class="wrap grid stack-24">
+      <p class="label">How we work<br /><span class="muted">Approach</span></p>
+      <h1 class="h1">Find the shape first. Then build it fast.</h1>
+      <p class="lead">{a.intro}</p>
+    </div>
+  </section>
+
+  <section class="sec--tight">
+    <div class="wrap grid stack-56">
+      <p class="label">01<br /><span class="muted">Principles</span></p>
+      <h2 class="h2">Human creativity. AI precision. Zero compromise.</h2>
+      <span class="spacer" aria-hidden="true"></span>
+      {a.principles.map((p) => <div class="span3 rule" style="font-size:13px"><h3 class="h3">{p.name}</h3><p class="muted" style="margin-top:8px">{p.line}</p></div>)}
+    </div>
+  </section>
+
+  <section class="sec--tight">
+    <div class="wrap grid"><p class="label">02<br /><span class="muted">Four stages</span></p><h2 class="h2">From open brief to measured result.</h2></div>
+    {a.stages.map((s) => (
+      <div class="wrap grid stack-24 rule" style="align-items:start;margin-top:40px;padding-top:16px">
+        <div style="grid-column:1 / 4"><Visual variant={s.visual} /></div>
+        <div style="grid-column:5 / 8"><span style="display:block;font-size:48px;line-height:1;letter-spacing:-.04em">{s.no}</span><h3 style="margin-top:16px;font-size:24px;font-weight:500;letter-spacing:-.02em">{s.name}</h3></div>
+        <div style="grid-column:9 / 13;font-size:13px"><p style="font-size:16px;line-height:1.4">{s.line}</p><p class="muted" style="margin-top:16px">You get — <span style="color:var(--ink)">{s.out}</span></p></div>
+      </div>
+    ))}
+  </section>
+
+  <section class="sec--tight">
+    <div class="wrap grid stack-56">
+      <p class="label">03<br /><span class="muted">Ways in</span></p>
+      <h2 class="h2">One extended team. Three ways in.</h2>
+      <span class="spacer" aria-hidden="true"></span>
+      {a.models.map((m) => <a class="span3 rule card" href="/contact/" style="font-size:13px"><h3 class="h3 card__name">{m.name}</h3><p class="muted" style="margin:8px 0 24px">{m.line}</p><span class="small">Talk to us →</span></a>)}
+    </div>
+  </section>
+  <Cta />
+</Base>

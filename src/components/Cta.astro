@@ -1,0 +1,11 @@
+---
+interface Props { line?: string; label?: string }
+const { line = "Bring us the part that is still unshaped. Tell us the goal and the date — we'll tell you what has to be decided first, and by when.", label = 'Start here' } = Astro.props;
+---
+<section class="sec" style="padding-bottom:160px">
+  <div class="wrap grid stack-40">
+    <p class="label">—<br /><span class="muted">{label}</span></p>
+    <p class="lead" style="grid-column:4 / 12">{line}</p>
+    <a class="cta-big" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
+  </div>
+</section>

@@ -1,0 +1,15 @@
+# Old Readymag URLs → new pages (keeps links and search rankings)
+/1            /                       301
+/1/           /                       301
+/progress     /work/                  301
+/progress/    /work/                  301
+/about        /studio/                301
+/about/       /studio/                301
+/aes          /work/aes/              301
+/aes/         /work/aes/              301
+/iforest      /work/iforest/          301
+/iforest/     /work/iforest/          301
+/fragmatic    /work/fragmatic/        301
+/fragmatic/   /work/fragmatic/        301
+/royalenfield  /work/royal-enfield/   301
+/royalenfield/ /work/royal-enfield/   301

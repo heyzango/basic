@@ -1,0 +1,19 @@
+{
+  "statement": "We work as an extended team for startups, mid-sized companies and design agencies.",
+  "quote": { "text": "Design is not what we make. Design is what we make possible.", "by": "Brian Collins" },
+  "team": [
+    { "name": "[ Name ]", "role": "[ Founder / Creative Director ]", "photo": "" },
+    { "name": "[ Name ]", "role": "[ Design Lead ]", "photo": "" },
+    { "name": "[ Name ]", "role": "[ Engineering Lead ]", "photo": "" },
+    { "name": "[ Name ]", "role": "[ Product Designer ]", "photo": "" }
+  ],
+  "clients": ["AES", "iFOREST", "Fragmatic", "Royal Enfield", "Archies Nose", "Canon", "BXL Digital", "Gotomamma", "Project Sneh", "OpenSense Labs (partner)"],
+  "careers": { "headline": "Designers who code. Engineers who care how it looks.", "roles": "[ Open roles ]" },
+  "results": [
+    { "value": "+49%", "label": "AES · Pages per session" },
+    { "value": "17+", "label": "AES · Sites on one system" },
+    { "value": "0→1", "label": "Fragmatic · SaaS product" },
+    { "value": "15+", "label": "Years of practice" }
+  ],
+  "testimonial": { "text": "[ Client quote — one or two sentences on speed, quality or working together. ]", "by": "[ Name ], [ Role ], [ Company ]" }
+}

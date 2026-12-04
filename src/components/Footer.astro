@@ -1,0 +1,19 @@
+---
+import site from '../data/site.json';
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <a href="/" style="display:flex;align-items:baseline;gap:12px;white-space:nowrap"><b style="font-weight:600;font-size:20px">BASICSHAPES™</b><span style="opacity:.6">{site.locations}</span></a>
+        <p style="margin-top:32px;font-size:24px;line-height:1.15;letter-spacing:-.02em;max-width:380px">Brand, websites and products. Designed and built.</p>
+        <p style="margin-top:16px;opacity:.75;max-width:380px">An extended team for startups, mid-sized companies and agencies. Gurugram, India and the USA.</p>
+      </div>
+      <div class="footer__col"><p>Work</p><a href="/work/">All work</a><a href="/work/aes/">AES</a><a href="/work/iforest/">iFOREST</a><a href="/work/fragmatic/">Fragmatic</a></div>
+      <div class="footer__col"><p>What We Do</p><a href="/services/#brand">Brand</a><a href="/services/#web">Websites</a><a href="/services/#product">Products</a><a href="/approach/">How we work</a></div>
+      <div class="footer__col"><p>Studio</p><a href="/studio/">About</a><a href="/studio/#team">Team</a><a href="/studio/#careers">Careers</a></div>
+      <div class="footer__col"><p>Contact</p><a href="/contact/">Start a project</a><a href={site.calUrl}>Book a 30-min call ↗</a><span style="opacity:.75">{site.email}</span></div>
+    </div>
+    <div class="footer__bar"><span>Policies</span><span class="push">LinkedIn ↗</span><span style="opacity:.6">© {new Date().getFullYear()} BASICSHAPES</span></div>
+  </div>
+</footer>

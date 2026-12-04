@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Visual from '../components/Visual.astro';
+import Cta from '../components/Cta.astro';
+import site from '../data/site.json';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const work = await getCollection('work');
+const nameOf = (slug: string) => work.find((w) => w.id === slug)?.data.client ?? slug;
+---
+<Base title="What We Do" active="services" description="Brand, websites and digital products — designed and engineered under one roof.">
+  <section class="sec--first">
+    <div class="wrap grid stack-24">
+      <p class="label">What we do<br /><span class="muted">Services</span></p>
+      <h1 class="h1">Design and build, under one roof.</h1>
+      <p class="lead">We design and engineer brands, websites and digital products for startups, mid-sized companies and agencies — one team, from first sketch to production.</p>
+      <p class="body" style="display:flex;flex-wrap:wrap;gap:24px;font-size:13px;margin-top:16px">{services.map((s, i) => <a class="ulink" href={`#${s.data.anchor}`}>{String(i + 1).padStart(2, '0')} {s.data.name}</a>)}</p>
+    </div>
+  </section>
+
+  {services.map((s, i) => {
+    const flip = i % 2 === 1;
+    return (
+      <section class="sec--tight" id={s.data.anchor}>
+        <div class="wrap grid stack-24" style="align-items:start;grid-auto-flow:dense">
+          <div style={`grid-column:${flip ? '6 / 13' : '1 / 8'}`}><Visual variant={s.data.visual} /></div>
+          <div style={`grid-column:${flip ? '1 / 6' : '8 / 13'};display:flex;flex-direction:column;gap:32px;font-size:13px`}>
+            <div><p class="small muted">{String(i + 1).padStart(2, '0')}</p><h2 style="margin-top:12px;font-size:48px;line-height:1;letter-spacing:-.035em;font-weight:500">{s.data.name}</h2><p style="margin-top:16px;font-size:16px;line-height:1.4;max-width:420px">{s.data.summary}</p></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;column-gap:16px">
+              <div><p class="small muted" style="margin-bottom:8px">Design</p>{s.data.design.map((c) => <p class="rule--soft" style="padding:5px 0">{c}</p>)}</div>
+              <div><p class="small muted" style="margin-bottom:8px">Build</p>{s.data.build.map((c) => <p class="rule--soft" style="padding:5px 0">{c}</p>)}</div>
+            </div>
+            {s.data.related.length > 0 && <p class="small"><span class="muted">Related work — </span>{s.data.related.map((r, j) => <>{j > 0 && ' · '}<a class="ulink" href={`/work/${r}/`}>{nameOf(r)}</a></>)}</p>}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="sec--tight">
+    <div class="wrap grid stack-24">
+      <p class="label">04<br /><span class="muted">Stack</span></p>
+      <p class="lead">The tools follow the problem, not the other way round.</p>
+      <p class="body rule--soft muted" style="padding-top:12px;font-size:13px">{site.stack}</p>
+      <p class="body" style="margin-top:24px;font-size:13px"><a class="ulink" href="/approach/">How we work →</a></p>
+    </div>
+  </section>
+  <Cta />
+</Base>

@@ -1,0 +1,22 @@
+{
+  "name": "BASICSHAPES",
+  "locations": "India | USA",
+  "tagline": "Designed fast. Delivered faster, baby.",
+  "offer": "Brand, websites and digital products — designed and engineered by one team.",
+  "principle": "Human creativity. AI precision. Zero compromise.",
+  "meta": { "practice": "Design + Engineering", "experience": "15+ years of practice" },
+  "calUrl": "https://cal.com/basicshapes/30min",
+  "email": "[ hello@basicshapes.co ]",
+  "replyTime": "[ within 24 hours ]",
+  "studio": { "line1": "DLF Forum, DLF Cybercity", "line2": "Phase III, Gurugram, India", "usa": "[ City ]" },
+  "nav": [
+    { "label": "Work", "href": "/work/", "key": "work" },
+    { "label": "What We Do", "href": "/services/", "key": "services" },
+    { "label": "How We Work", "href": "/approach/", "key": "approach" },
+    { "label": "Studio", "href": "/studio/", "key": "studio" },
+    { "label": "Contact", "href": "/contact/", "key": "contact" }
+  ],
+  "alsoWorkedWith": ["Canon", "BXL Digital", "Gotomamma", "Project Sneh"],
+  "stack": "[ Frameworks, CMS and platforms you ship on ]",
+  "showreel": { "src": "/media/showreel.mp4", "poster": "/media/showreel-poster.jpg", "caption": "Royal Enfield Ice Hockey League" }
+}

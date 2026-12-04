@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import site from '../../data/site.json';
+---
+<Base title="Thank you" active="contact">
+  <section class="sec--first" style="padding-bottom:200px">
+    <div class="wrap grid stack-24">
+      <p class="label">Contact<br /><span class="muted">Sent</span></p>
+      <h1 class="h1">Thank you. We'll be in touch.</h1>
+      <p class="lead">Expect a reply {site.replyTime}. Prefer to talk now? <a class="ulink" href={site.calUrl}>Book a 30-min call ↗</a></p>
+    </div>
+  </section>
+</Base>

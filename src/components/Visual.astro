@@ -1,0 +1,10 @@
+---
+import { visuals, shapeStyle } from '../lib/visuals';
+interface Props { variant?: string; ratio?: string; label?: string; class?: string }
+const { variant = 'studio', ratio = 'r-43', label = '', class: cls = '' } = Astro.props;
+const v = visuals[variant] ?? visuals.studio;
+---
+<div class:list={['visual', ratio, cls]} data-visual role="img" aria-label={`Interactive shape composition${label ? ' — ' + label : ''}`} style={`background:${v.bg}`}>
+  {v.shapes.map((sh) => <span aria-hidden="true" class:list={['visual__shape', `visual__shape--${sh.type}`]} style={shapeStyle(sh)}></span>)}
+  {label && <span class="visual__label" aria-hidden="true" style={`color:${v.fg}`}>{label}</span>}
+</div>

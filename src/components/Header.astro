@@ -1,0 +1,30 @@
+---
+import site from '../data/site.json';
+interface Props { active?: string }
+const { active = '' } = Astro.props;
+---
+<header class="site-header">
+  <div class="wrap grid">
+    <nav class="nav" aria-label="Primary">
+      {site.nav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <a class="logo" href="/" aria-label="BASICSHAPES home"><b>BASICSHAPES™</b> <span>India <i aria-hidden="true">|</i> USA</span></a>
+    <p class="header-meta">{site.meta.practice}<br /><span class="muted">{site.meta.experience}</span></p>
+    <a class="header-cta btn btn--sm" href="/contact/">Start a Project <span aria-hidden="true">↗</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu <span aria-hidden="true"></span></button>
+  </div>
+  <div class="menu" id="menu" role="dialog" aria-label="Menu" hidden>
+    <div class="menu__top"><a href="/"><b>BASICSHAPES™</b> <span class="small" style="opacity:.6">India | USA</span></a><button class="menu__close" type="button" data-menu-close>Close ×</button></div>
+    <nav aria-label="Mobile">{site.nav.map((n) => <a href={n.href}>{n.label}</a>)}</nav>
+    <div style="display:flex;flex-direction:column;gap:12px"><a class="btn btn--light btn--block" href={site.calUrl}>Book a 30-min call <span aria-hidden="true">↗</span></a><p class="small" style="opacity:.6">{site.meta.practice} · Gurugram, India · USA</p></div>
+  </div>
+</header>
+<script>
+  const menu = document.getElementById('menu');
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const closeBtn = document.querySelector<HTMLButtonElement>('[data-menu-close]');
+  const set = (open: boolean) => { if (!menu || !openBtn) return; menu.hidden = !open; openBtn.setAttribute('aria-expanded', String(open)); document.body.style.overflow = open ? 'hidden' : ''; (open ? closeBtn : openBtn)?.focus(); };
+  openBtn?.addEventListener('click', () => set(true));
+  closeBtn?.addEventListener('click', () => set(false));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu && !menu.hidden) set(false); });
+</script>

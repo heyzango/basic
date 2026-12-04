@@ -1,0 +1,46 @@
+---
+import '@fontsource-variable/montserrat';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props { title?: string; description?: string; active?: string; image?: string }
+const { title, description = 'BASICSHAPES — brand, websites and digital products, designed and engineered by one team. India | USA.', active = '', image = '/media/showreel-poster.jpg' } = Astro.props;
+const fullTitle = title ? `${title} — BASICSHAPES` : 'BASICSHAPES — Designed fast. Delivered faster.';
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F5F5F3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="sr-only" href="#main">Skip to content</a>
+    <Header active={active} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Interactive shapes: lean toward the pointer (CSS does the motion via --px/--py).
+      document.querySelectorAll<HTMLElement>('[data-visual]').forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+          const r = el.getBoundingClientRect();
+          el.style.setProperty('--px', ((e.clientX - r.left) / r.width).toFixed(3));
+          el.style.setProperty('--py', ((e.clientY - r.top) / r.height).toFixed(3));
+        });
+        el.addEventListener('pointerleave', () => { el.style.setProperty('--px', '.5'); el.style.setProperty('--py', '.5'); });
+      });
+    </script>
+  </body>
+</html>

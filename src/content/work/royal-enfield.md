@@ -1,0 +1,30 @@
+---
+order: 2
+client: Royal Enfield
+title: Royal Enfield Ice Hockey League.
+line: Royal Enfield Ice Hockey League
+short: Ice Hockey League
+tag: In progress
+category: brand
+status: in-progress
+featured: true
+meta:
+  - { label: Client, value: Royal Enfield }
+  - { label: Project, value: Ice Hockey League }
+  - { label: Practice, value: "[ Practice ]" }
+  - { label: Status, value: Case study in progress }
+cover: /media/re-huddle.jpg
+coverAlt: Royal Enfield Ice Hockey League players celebrating on the ice
+video: /media/showreel.mp4
+poster: /media/showreel-poster.jpg
+stills:
+  - { src: /media/re-huddle.jpg, alt: Players celebrating together on the ice }
+  - { src: /media/re-fan.jpg, alt: A young fan cheering in the stands }
+  - { src: /media/re-crowd.jpg, alt: Fans celebrating in the stands }
+  - { src: /media/re-ice.jpg, alt: Players in action on the ice }
+  - { src: /media/re-arena.jpg, alt: The rink seen from the stands }
+overview: "[ Overview — the brief and what the league needed. Case study in progress. ]"
+approach:
+  - "[ Approach — what we designed and built. ]"
+outcome: "[ Outcome — to be added when the case is published. ]"
+---

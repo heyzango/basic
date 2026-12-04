@@ -1,0 +1,95 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Visual from '../../components/Visual.astro';
+import Cta from '../../components/Cta.astro';
+
+export async function getStaticPaths() {
+  const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return work.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, index: i, next: work[(i + 1) % work.length], nextIndex: (i + 1) % work.length } }));
+}
+interface Props { entry: CollectionEntry<'work'>; index: number; next: CollectionEntry<'work'>; nextIndex: number }
+const { entry, index, next, nextIndex } = Astro.props;
+const d = entry.data;
+const num = (n: number) => String(n + 1).padStart(2, '0');
+const stills = d.stills ?? [];
+---
+<Base title={`${d.client} case study`} active="work" description={d.line} image={d.poster ?? d.cover}>
+  <section class="sec--first">
+    <div class="wrap grid stack-40">
+      <p class="label"><a class="muted" href="/work/">← All work</a><br /><br />Case {num(index)}<br /><span class="muted">{d.client} · {d.status === 'in-progress' ? 'In progress' : 'Case study'}</span></p>
+      <h1 class="h1">{d.title}</h1>
+      {d.meta.map((m) => <div class="span3 rule" style="padding-top:8px"><p class="small muted" style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase">{m.label}</p><p style="margin-top:6px;font-size:18px;letter-spacing:-.015em">{m.value}</p></div>)}
+    </div>
+  </section>
+
+  <section style="padding-top:64px">
+    <div class="wrap grid stack-24">
+      {d.video ? (
+        <>
+          <figure class="media r-45" style="grid-column:1 / 8;margin:0">
+            <video src={d.video} poster={d.poster} autoplay muted loop playsinline aria-label={`${d.client} film`}></video>
+          </figure>
+          <div style="grid-column:8 / 13;display:flex;flex-direction:column;gap:16px">
+            {stills.slice(0, 2).map((s) => <div class="media r-11"><img src={s.src} alt={s.alt} loading="lazy" decoding="async" /></div>)}
+          </div>
+        </>
+      ) : (
+        <div style="grid-column:1 / 13"><Visual variant={d.visual} ratio="r-169" label={`${d.client} — ${d.short}`} /></div>
+      )}
+    </div>
+  </section>
+
+  <section class="sec--tight">
+    <div class="wrap grid stack-24"><p class="label">01<br /><span class="muted">Overview</span></p><p class="big" style="grid-column:4 / 12">{d.overview}</p></div>
+  </section>
+
+  <section class="sec--tight">
+    <div class="wrap grid stack-24"><p class="label">02<br /><span class="muted">Approach</span></p>
+      <div style="grid-column:4 / 12">{d.approach.map((a, i) => <div style="display:grid;grid-template-columns:48px 1fr;gap:16px;border-top:1px solid var(--ink);padding:14px 0;font-size:16px;line-height:1.4"><span class="small muted">{String(i + 1).padStart(2, '0')}</span><span>{a}</span></div>)}</div>
+    </div>
+  </section>
+
+  {d.metrics.length > 0 ? (
+    <section class="dark" style="margin-top:160px;padding-block:120px">
+      <div class="wrap grid stack-56">
+        <p class="label">03<br /><span class="muted">Outcome</span></p>
+        <h2 class="h2">Measured after launch.</h2>
+        {d.metrics.map((m) => <div class="span3 fig"><b>{m.value}</b><span>{m.label}</span></div>)}
+      </div>
+    </section>
+  ) : d.outcome && (
+    <section class="sec--tight">
+      <div class="wrap grid stack-24"><p class="label">03<br /><span class="muted">Outcome</span></p><p class="big" style="grid-column:4 / 12">{d.outcome}</p></div>
+    </section>
+  )}
+
+  {stills.length > 2 && (
+    <section class="sec--tight">
+      <div class="wrap grid" style="align-items:start">
+        {stills.slice(2, 5).map((s, i) => <div class="media r-45" style={`grid-column:${1 + i * 4} / ${5 + i * 4};margin-top:${[0, 120, 40][i]}px`}><img src={s.src} alt={s.alt} loading="lazy" decoding="async" /></div>)}
+      </div>
+    </section>
+  )}
+
+  {d.gallery.length > 0 && (
+    <section class="sec--tight">
+      <div class="wrap grid" style="align-items:start">
+        <div class="ph r-45" style="grid-column:1 / 6">{d.gallery[0].label}</div>
+        {d.gallery[1] && <div class="ph r-43" style="grid-column:7 / 13;margin-top:160px;background:var(--g1)">{d.gallery[1].label}</div>}
+      </div>
+    </section>
+  )}
+
+  <section class="sec">
+    <div class="wrap grid">
+      <p class="label">Next<br /><span class="muted">Case study</span></p>
+      <a class="row" href={`/work/${next.id}/`} style="grid-column:1 / 13;grid-template-columns:repeat(12,minmax(0,1fr));border-block:1px solid var(--ink);padding:24px 0 32px;margin-top:24px">
+        <span class="small muted" style="grid-column:1 / 4">{num(nextIndex)}</span>
+        <span style="grid-column:4 / 11"><span style="display:block;font-size:clamp(40px,6vw,88px);font-weight:500;line-height:.95;letter-spacing:-.045em">{next.data.client}</span><span class="muted" style="display:block;margin-top:12px;font-size:13px">{next.data.line}</span></span>
+        <span aria-hidden="true" style="grid-column:12 / 13;justify-self:end;font-size:40px">→</span>
+      </a>
+    </div>
+  </section>
+  <Cta />
+</Base>

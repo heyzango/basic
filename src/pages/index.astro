@@ -1,0 +1,98 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Cta from '../components/Cta.astro';
+import site from '../data/site.json';
+import studio from '../data/studio.json';
+
+const featured = (await getCollection('work', (e) => e.data.featured)).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+const others = (await getCollection('work', (e) => !e.data.featured)).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const layout = [['w1', 'r-43'], ['w2', 'r-45'], ['w3', 'r-45'], ['w4', 'r-1610']];
+---
+<Base active="home">
+  <!-- 01 Hero -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="hero__copy">
+        <h1 class="hero__h1">Designed fast.<br />Delivered faster,<br />baby.</h1>
+        <div class="hero__foot">
+          <div class="hero__offer">
+            <p style="font-size:20px;line-height:1.3;letter-spacing:-.015em;font-weight:500">{site.offer}</p>
+            <p class="small muted" style="margin-top:12px">{site.principle}</p>
+          </div>
+          <div class="hero__actions">
+            <a class="btn" href={site.calUrl}>Book a 30-min call <span aria-hidden="true">↗</span></a>
+            <a class="btn btn--ghost" href="#work">See the work <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+      <figure class="hero__reel media">
+        <video src={site.showreel.src} poster={site.showreel.poster} autoplay muted loop playsinline preload="auto" aria-label={`Showreel: ${site.showreel.caption}`}></video>
+        <figcaption><span>{site.showreel.caption}</span><span style="opacity:.75">Showreel</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 02 Work -->
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="grid" style="align-items:end">
+        <p class="label">02<br /><span class="muted">Selected work</span></p>
+        <h2 class="h2" style="grid-column:4 / 10">Proof, not promises.</h2>
+        <a class="ulink" href="/work/" style="grid-column:10 / 13;justify-self:end;font-size:13px">View all work →</a>
+      </div>
+      <div class="grid work-grid">
+        {featured.map((e, i) => <WorkCard entry={e} class={layout[i][0]} ratio={layout[i][1]} />)}
+      </div>
+      <div class="grid" style="margin-top:96px">
+        <p class="body rule--soft muted" style="padding-top:12px;font-size:13px">
+          Also: {others.map((e) => <><a href={`/work/${e.id}/`} class="ulink" style="color:var(--ink)">{e.data.client}</a> ({e.data.status === 'in-progress' ? 'in progress' : 'case study'}) · </>)}{site.alsoWorkedWith.join(' · ')}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 What we do -->
+  <section class="sec">
+    <div class="wrap grid stack-72">
+      <p class="label">03<br /><span class="muted">What we do</span></p>
+      <h2 class="h2">We design and build brands, websites and digital products. One team, from first sketch to production.</h2>
+      <span class="spacer" aria-hidden="true"></span>
+      {services.map((s) => (
+        <div class="span3 rule" style="font-size:13px">
+          <h3 class="h3"><a href={`/services/#${s.data.anchor}`}>{s.data.name}</a></h3>
+          <p class="muted" style="margin:6px 0 20px">{s.data.line}</p>
+          {[...s.data.design.slice(0, 2), ...s.data.build.slice(0, 2)].map((c) => <p style="padding:4px 0">{c}</p>)}
+        </div>
+      ))}
+    </div>
+    <div class="wrap grid" style="margin-top:48px">
+      <p class="body" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 16px;font-size:13px"><span class="muted">Stack — {site.stack}</span><span style="display:flex;gap:24px"><a class="ulink" href="/services/">All services →</a><a class="ulink" href="/approach/">How we work →</a></span></p>
+    </div>
+  </section>
+
+  <!-- 04 Results -->
+  <section class="dark">
+    <div class="wrap grid stack-72">
+      <p class="label">04<br /><span class="muted">Results</span></p>
+      <h2 class="h2">Measured after launch.</h2>
+      {studio.results.map((r) => <div class="span3 fig"><b>{r.value}</b><span>{r.label}</span></div>)}
+      <figure style="grid-column:4 / 12;margin-top:64px"><blockquote style="font-size:32px;line-height:1.2;letter-spacing:-.025em">“{studio.testimonial.text}”</blockquote><figcaption class="small" style="margin-top:20px;opacity:.6">{studio.testimonial.by}</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 05 Studio -->
+  <section class="sec">
+    <div class="wrap grid stack-56">
+      <p class="label">05<br /><span class="muted">Studio</span></p>
+      <h2 class="h2">Senior designers and engineers, working across India and the USA.</h2>
+      <div style="grid-column:4 / 7"><p class="muted">Studio</p><p style="margin-top:4px">{site.studio.line1}<br />{site.studio.line2}</p></div>
+      <div style="grid-column:7 / 10"><p class="muted">Also</p><p style="margin-top:4px">USA<br />{site.studio.usa}</p></div>
+      <div style="grid-column:10 / 13"><p class="muted">Studio &amp; careers</p><p style="margin-top:4px"><a class="ulink" href="/studio/">About the studio →</a></p></div>
+    </div>
+  </section>
+
+  <Cta />
+</Base>
