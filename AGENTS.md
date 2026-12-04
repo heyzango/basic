@@ -1,6 +1,7 @@
 # AGENTS.md — BASICSHAPES website
 
 Rules for Codex (and any coding agent) working in this repo. Read this before every task.
+For project status, decisions and next steps, read **HANDOFF.md**.
 
 ## What this is
 The basicshapes.co website: a static Astro site deployed to Cloudflare Pages.
