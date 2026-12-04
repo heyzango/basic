@@ -5,7 +5,7 @@ For project status, decisions and next steps, read **HANDOFF.md**.
 
 ## What this is
 The basicshapes.co website: a static Astro site deployed to Cloudflare Pages.
-Design language: Swiss 12-column grid, monochrome (ink #151618 on paper #F5F5F3), Montserrat, lots of space.
+Design language — **the BASICSHAPES style**: Swiss 12-column grid, monochrome (ink #151618 on paper #F5F5F3), Montserrat, lots of space.
 
 ## Where things live
 | To change… | Edit |
@@ -29,7 +29,7 @@ The content schema is enforced in `src/content.config.ts` — a case study with 
 3. **Design tokens only.** Use the CSS variables and existing classes; don't add new colours, fonts or one-off font sizes.
 4. **Grid discipline.** Labels in columns 1–3, content from column 4; 16px gutters; sections start with a small numbered label + one large statement.
 5. **Monochrome.** No gradients, shadows, emoji or accent colours.
-6. **Images:** put files in `public/media/`, prefer `.webp`/`.avif` ≤ 300 KB; video ≤ 3 MB, silent, H.264, `muted loop playsinline`. Always write real `alt` text.
+6. **Images:** put files in `public/media/` (project images in `public/media/work/<slug>/`), prefer `.webp`/`.avif` ≤ 300 KB; video ≤ 3 MB, silent, H.264, `muted loop playsinline`. Always write real `alt` text.
 7. **Accessibility:** real `<a>`/`<button>`/`<label>`, visible focus, 4.5:1 text contrast, respect `prefers-reduced-motion`.
 8. **Copy voice:** short, plain, confident. Sentence case. No exclamation marks, no buzzwords.
 9. **Every change must pass `npm run build`** before you finish. Run it.

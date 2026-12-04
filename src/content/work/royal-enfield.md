@@ -13,16 +13,16 @@ meta:
   - { label: Project, value: Ice Hockey League }
   - { label: Practice, value: "[ Practice ]" }
   - { label: Status, value: Case study in progress }
-cover: /media/re-huddle.jpg
+cover: /media/work/royal-enfield/huddle.jpg
 coverAlt: Royal Enfield Ice Hockey League players celebrating on the ice
 video: /media/showreel.mp4
 poster: /media/showreel-poster.jpg
 stills:
-  - { src: /media/re-huddle.jpg, alt: Players celebrating together on the ice }
-  - { src: /media/re-fan.jpg, alt: A young fan cheering in the stands }
-  - { src: /media/re-crowd.jpg, alt: Fans celebrating in the stands }
-  - { src: /media/re-ice.jpg, alt: Players in action on the ice }
-  - { src: /media/re-arena.jpg, alt: The rink seen from the stands }
+  - { src: /media/work/royal-enfield/huddle.jpg, alt: Players celebrating together on the ice }
+  - { src: /media/work/royal-enfield/fan.jpg, alt: A young fan cheering in the stands }
+  - { src: /media/work/royal-enfield/crowd.jpg, alt: Fans celebrating in the stands }
+  - { src: /media/work/royal-enfield/ice.jpg, alt: Players in action on the ice }
+  - { src: /media/work/royal-enfield/arena.jpg, alt: The rink seen from the stands }
 overview: "[ Overview — the brief and what the league needed. Case study in progress. ]"
 approach:
   - "[ Approach — what we designed and built. ]"

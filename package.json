@@ -1,13 +1,16 @@
 {
   "name": "basicshapes-site",
+  "description": "basicshapes.co — the BASICSHAPES studio website (Astro, static).",
   "type": "module",
   "version": "1.0.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check"
+    "preview": "astro preview"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.3.0",

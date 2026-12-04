@@ -2,6 +2,8 @@
 
 Website for **BASICSHAPES™** — brand, websites and digital products, designed and engineered by one team. India | USA.
 
+Designed in **the BASICSHAPES style**: Swiss 12-column grid, monochrome, Montserrat, lots of space.
+
 Built with [Astro](https://astro.build) (static output) and deployed on **Cloudflare Pages**. Content lives in this repo as Markdown and JSON, so the whole site can be managed from Codex. See **AGENTS.md** for the rules agents follow and **HANDOFF.md** for status, decisions and next steps.
 
 ## Run locally

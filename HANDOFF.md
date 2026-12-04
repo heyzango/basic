@@ -35,7 +35,7 @@ It replaces the current Readymag site at basicshapes.co.
 
 ## 3. Decisions already made (don't reopen without the owner)
 
-- **Look:** modelled on the studio's FRIC project — Swiss 12-column grid, monochrome (ink `#151618` on paper `#F5F5F3`), Montserrat, lots of space. **Not** the old BASICSHAPES branding (no orange, no serif).
+- **Look — the BASICSHAPES style:** Swiss 12-column grid, monochrome (ink `#151618` on paper `#F5F5F3`), Montserrat, lots of space. It replaces the old branding (no orange, no serif).
 - **Logo:** plain text `BASICSHAPES™` + `India | USA`.
 - **Headline:** "Designed fast. Delivered faster, baby." — plain Swiss type, no outline lettering.
 - **Hero:** "Split stack" — headline left, tall vertical showreel right (Royal Enfield Ice Hockey League film).
@@ -56,7 +56,7 @@ src/lib/visuals.ts           interactive shape images (one variant per project/s
 src/styles/global.css        all design tokens, grid, motion, breakpoints
 src/pages/                   page templates · src/components/ shared parts
 functions/api/contact.ts     contact form handler (Cloudflare Pages Function)
-public/media/                showreel video + Royal Enfield stills
+public/media/                showreel video · public/media/work/<slug>/ project images
 public/_redirects            old Readymag URLs → new pages
 ```
 
