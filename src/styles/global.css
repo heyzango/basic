@@ -123,11 +123,13 @@ button { font: inherit; color: inherit; }
 
 /* ---------- "baby." particles (hero) ---------- */
 .baby { position: relative; display: inline-block; line-height: 1; cursor: default; }
-.baby__txt { display: inline-block; transition: opacity 350ms ease, filter 350ms ease; }
-.baby__p { position: absolute; border-radius: 50%; background: var(--ink); opacity: 0; pointer-events: none; transition: transform 1400ms var(--ease) var(--dl), opacity 450ms ease var(--dl); }
+/* Leave (reverse): dots glide home first, then the word fades back in over them. */
+.baby__txt { display: inline-block; transition: opacity 600ms ease 900ms, filter 600ms ease 900ms; }
+.baby__p { position: absolute; border-radius: 50%; background: var(--ink); opacity: 0; pointer-events: none; transition: transform 1100ms cubic-bezier(.65, 0, .35, 1) calc(var(--dl) * .5), opacity 600ms ease calc(1000ms + var(--dl) * .3); }
 .baby__p > i { display: block; width: 100%; height: 100%; border-radius: 50%; background: inherit; animation: bsBob var(--bd) ease-in-out infinite alternate; }
-.baby:hover .baby__txt { opacity: 0; filter: blur(6px); }
-.baby:hover .baby__p { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+/* Enter: the word blurs out as the dots lift away. */
+.baby:hover .baby__txt { opacity: 0; filter: blur(6px); transition: opacity 350ms ease, filter 350ms ease; }
+.baby:hover .baby__p { opacity: 1; transform: translate(var(--dx), var(--dy)); transition: transform 1400ms var(--ease) var(--dl), opacity 450ms ease var(--dl); }
 @keyframes bsBob { to { transform: translate(var(--bx), var(--by)); } }
 
 /* ---------- Work cards ---------- */
