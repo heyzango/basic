@@ -1,0 +1,13 @@
+---
+/**
+ * "baby." — dissolves into floating particles on hover, reforms on leave.
+ * Dot positions were traced from Montserrat Medium letterforms (with the hero's -0.05em tracking),
+ * in em units relative to a line-height:1 box, so they scale with the headline size.
+ * Data: src/data/baby-particles.json → [x, y, size, driftX, driftY, delayMs, bobX, bobY, bobSeconds]
+ */
+import particles from '../data/baby-particles.json';
+const style = (d: number[]) =>
+  `left:${d[0]}em;top:${d[1]}em;width:${d[2]}em;height:${d[2]}em;margin:${-d[2] / 2}em 0 0 ${-d[2] / 2}em;` +
+  `--dx:${d[3]}em;--dy:${d[4]}em;--dl:${d[5]}ms;--bx:${d[6]}em;--by:${d[7]}em;--bd:${d[8]}s`;
+---
+<span class="baby"><span class="baby__txt">baby.</span>{particles.map((d) => <span class="baby__p" aria-hidden="true" style={style(d)}><i></i></span>)}</span>

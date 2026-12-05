@@ -121,6 +121,15 @@ button { font: inherit; color: inherit; }
 .hero__reel { grid-column: 8 / 13; height: 100%; margin: 0; }
 .hero__reel figcaption { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--paper-2); text-shadow: 0 1px 8px rgba(0, 0, 0, .45); }
 
+/* ---------- "baby." particles (hero) ---------- */
+.baby { position: relative; display: inline-block; line-height: 1; cursor: default; }
+.baby__txt { display: inline-block; transition: opacity 350ms ease, filter 350ms ease; }
+.baby__p { position: absolute; border-radius: 50%; background: var(--ink); opacity: 0; pointer-events: none; transition: transform 1400ms var(--ease) var(--dl), opacity 450ms ease var(--dl); }
+.baby__p > i { display: block; width: 100%; height: 100%; border-radius: 50%; background: inherit; animation: bsBob var(--bd) ease-in-out infinite alternate; }
+.baby:hover .baby__txt { opacity: 0; filter: blur(6px); }
+.baby:hover .baby__p { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+@keyframes bsBob { to { transform: translate(var(--bx), var(--by)); } }
+
 /* ---------- Work cards ---------- */
 .card { display: block; }
 .card:hover { opacity: 1; }
@@ -183,6 +192,8 @@ main > section:nth-of-type(2) { animation: bsIn 900ms var(--ease) 200ms backward
   html { scroll-behavior: auto; }
   main, main > section, main > section > .wrap { animation: none !important; }
   .visual__shape { transition: none; }
+  .baby__p { display: none; }
+  .baby:hover .baby__txt { opacity: 1; filter: none; }
 }
 
 /* ---------- Tablet ---------- */
