@@ -14,6 +14,9 @@ meta:
   - { label: Practice, value: Web · Content }
   - { label: Status, value: Live }
 visual: iforest
+video: /media/work/iforest/preview.mp4
+poster: /media/work/iforest/poster.jpg
+videoCaption: iFOREST — film
 overview: iFOREST’s work was shaping climate and policy conversations — but their digital presence lacked the clarity and authority to reflect it.
 approach:
   - Restructured content around key themes.
