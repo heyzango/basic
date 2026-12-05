@@ -19,8 +19,9 @@ const work = defineCollection({
     visual: z.string().optional(),           // Visual variant (see src/lib/visuals.ts)
     cover: z.string().optional(),            // image in /public, overrides visual on cards
     coverAlt: z.string().optional(),
-    video: z.string().optional(),
+    video: z.string().optional(),            // silent preview loop; plays on cards + case hero
     poster: z.string().optional(),
+    videoCaption: z.string().optional(),     // small label over the film
     stills: z.array(z.object({ src: z.string(), alt: z.string() })).default([]),
     overview: z.string(),
     approach: z.array(z.string()),

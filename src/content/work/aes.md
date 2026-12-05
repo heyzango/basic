@@ -14,6 +14,9 @@ meta:
   - { label: Practice, value: Web · Design system }
   - { label: Partner, value: OpenSense Labs }
 visual: aes
+video: /media/work/aes/preview.mp4
+poster: /media/work/aes/poster.jpg
+videoCaption: AES — brand film
 overview: In partnership with OpenSense Labs, we redesigned AES’s digital experience to better serve investors — bringing clarity to a complex, fragmented ecosystem.
 approach:
   - Simplified investor journeys.

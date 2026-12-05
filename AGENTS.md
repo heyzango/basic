@@ -38,6 +38,7 @@ The content schema is enforced in `src/content.config.ts` — a case study with 
 ## Common tasks
 - **Add a case study:** copy `src/content/work/aes.md` → `src/content/work/<slug>.md`, fill the fields, set `order`, add images to `public/media/`, run the build.
 - **Feature on Home:** set `featured: true` (Home shows the first 4 by `order`).
+- **Add a film preview to a case:** put a silent 10–20 s loop (≤ 3 MB, H.264) and a poster in `public/media/work/<slug>/`, then set `video`, `poster` and `videoCaption` in the case file. It plays on the case's card and as the case hero (full-width if the case has fewer than two `stills`).
 - **Swap the showreel:** replace `public/media/showreel.mp4` + `showreel-poster.jpg` (vertical 4:5–9:16 works best) and update `showreel.caption` in `site.json`.
 - **Add a team member:** add an entry to `team` in `studio.json` and the photo to `public/media/team/`.
 

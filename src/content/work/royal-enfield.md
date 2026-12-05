@@ -17,6 +17,7 @@ cover: /media/work/royal-enfield/huddle.jpg
 coverAlt: Royal Enfield Ice Hockey League players celebrating on the ice
 video: /media/showreel.mp4
 poster: /media/showreel-poster.jpg
+videoCaption: Film — 37 sec
 stills:
   - { src: /media/work/royal-enfield/huddle.jpg, alt: Players celebrating together on the ice }
   - { src: /media/work/royal-enfield/fan.jpg, alt: A young fan cheering in the stands }

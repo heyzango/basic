@@ -25,15 +25,21 @@ const stills = d.stills ?? [];
 
   <section style="padding-top:64px">
     <div class="wrap grid stack-24">
-      {d.video ? (
+      {d.video && stills.length >= 2 ? (
         <>
           <figure class="media r-45" style="grid-column:1 / 8;margin:0">
             <video src={d.video} poster={d.poster} autoplay muted loop playsinline aria-label={`${d.client} film`}></video>
+            {d.videoCaption && <figcaption class="film-cap"><span>{d.videoCaption}</span></figcaption>}
           </figure>
           <div style="grid-column:8 / 13;display:flex;flex-direction:column;gap:16px">
             {stills.slice(0, 2).map((s) => <div class="media r-11"><img src={s.src} alt={s.alt} loading="lazy" decoding="async" /></div>)}
           </div>
         </>
+      ) : d.video ? (
+        <figure class="media r-169" style="grid-column:1 / 13;margin:0">
+          <video src={d.video} poster={d.poster} autoplay muted loop playsinline aria-label={`${d.client} film`}></video>
+          {d.videoCaption && <figcaption class="film-cap"><span>{d.videoCaption}</span><span style="opacity:.75">Preview</span></figcaption>}
+        </figure>
       ) : (
         <div style="grid-column:1 / 13"><Visual variant={d.visual} ratio="r-169" label={`${d.client} — ${d.short}`} /></div>
       )}

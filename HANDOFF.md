@@ -93,6 +93,7 @@ Redirect rule: `basicshapes.co/*` → `https://www.basicshapes.co/${1}` (301).
 - Case-study text, client names, the +49% figure and "17+ sites" come from the current basicshapes.co.
 - AES was delivered in partnership with **OpenSense Labs** — keep that credit.
 - Showreel and stills are from the studio's own Royal Enfield Ice Hockey League footage.
+- The AES preview is a 16-second silent cut (from 0:27) of the AES brand film supplied by the studio; the full film is not in the repo.
 - Booking link: https://cal.com/basicshapes/30min · Studio: DLF Forum, DLF Cybercity, Phase III, Gurugram.
 
 ## 8. How to pick this up as an agent
