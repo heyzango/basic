@@ -18,6 +18,8 @@ Requires Node 22+.
 `/` · `/work/` · `/work/<slug>/` (AES, iFOREST, Fragmatic, Royal Enfield, Archies Nose) · `/services/` · `/approach/` · `/studio/` · `/contact/` (+ `/contact/thanks/`) · `404`
 
 ## Deploy (Cloudflare Pages, free)
+Full step-by-step for **production and staging**: see **HOSTING.md**.
+
 1. Cloudflare dashboard → Workers & Pages → Create → Pages → connect this GitHub repo.
 2. Build command `npm run build` · output directory `dist` · env var `NODE_VERSION=22`.
 3. Add the custom domain `www.basicshapes.co` (move DNS to Cloudflare first).

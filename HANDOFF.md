@@ -29,6 +29,7 @@ It replaces the current Readymag site at basicshapes.co.
 | Code — all 13 pages | ✅ Built, `npm run build` passes |
 | Pushed to GitHub | ✅ `main` |
 | Cloudflare Pages project | ⏳ Not created yet |
+| Staging (`staging` branch → staging.basicshapes.co) | ⏳ Branch exists; domain + access not set up — see HOSTING.md §B |
 | Domain moved to Cloudflare DNS | ⏳ Not started |
 | Real content (images, team, metrics…) | ⏳ Placeholders — see section 6 |
 | Contact form delivery | ⏳ Handler exists, destination not set |
@@ -61,6 +62,7 @@ public/_redirects            old Readymag URLs → new pages
 ```
 
 ## 5. Next steps, in order
+Full clicks for every step, plus staging: **HOSTING.md**.
 
 **A. Deploy (≈10 min)** — Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → `heyzango/basic`.
 Preset **Astro**, build `npm run build`, output `dist`, env var `NODE_VERSION=22`. Check the `*.pages.dev` address.
@@ -101,6 +103,6 @@ Redirect rule: `basicshapes.co/*` → `https://www.basicshapes.co/${1}` (301).
 
 1. Read AGENTS.md, then this file.
 2. `npm install && npm run dev` → http://localhost:4321
-3. Make the change in a branch, run `npm run build`, open a PR. Cloudflare will post a preview URL once step 5A is done.
+3. Branch from `staging`, run `npm run build`, open a PR into `staging`; after review on staging.basicshapes.co, open `staging` → `main` to go live.
 4. Never invent facts — leave `[ Placeholder ]` and list it in your PR description.
 5. When you finish a step in section 5, tick it in section 2 and update the date at the top.

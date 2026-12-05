@@ -33,7 +33,7 @@ The content schema is enforced in `src/content.config.ts` — a case study with 
 7. **Accessibility:** real `<a>`/`<button>`/`<label>`, visible focus, 4.5:1 text contrast, respect `prefers-reduced-motion`.
 8. **Copy voice:** short, plain, confident. Sentence case. No exclamation marks, no buzzwords.
 9. **Every change must pass `npm run build`** before you finish. Run it.
-10. **Work in a branch and open a PR.** Cloudflare Pages builds a preview URL for each PR; never push straight to `main` unless asked.
+10. **Branch → staging → main.** Branch from `staging`, open the PR into `staging` (reviewed at staging.basicshapes.co), then open `staging` → `main` to go live. Never push straight to `main` unless asked.
 
 ## Common tasks
 - **Add a case study:** copy `src/content/work/aes.md` → `src/content/work/<slug>.md`, fill the fields, set `order`, add images to `public/media/`, run the build.
