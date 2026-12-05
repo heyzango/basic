@@ -13,13 +13,13 @@ meta:
   - { label: Project, value: Ice Hockey League }
   - { label: Practice, value: "[ Practice ]" }
   - { label: Status, value: Case study in progress }
-cover: /media/work/royal-enfield/huddle.jpg
-coverAlt: Royal Enfield Ice Hockey League players celebrating on the ice
+cover: /media/work/royal-enfield/cover.webp
+coverAlt: A player reaches for the puck during a Royal Enfield Ice Hockey League game
 video: /media/showreel.mp4
 poster: /media/showreel-poster.jpg
 videoCaption: Film — 37 sec
 stills:
-  - { src: /media/work/royal-enfield/huddle.jpg, alt: Players celebrating together on the ice }
+  - { src: /media/work/royal-enfield/cover.webp, alt: A player reaches for the puck during a Royal Enfield Ice Hockey League game }
   - { src: /media/work/royal-enfield/fan.jpg, alt: A young fan cheering in the stands }
   - { src: /media/work/royal-enfield/crowd.jpg, alt: Fans celebrating in the stands }
   - { src: /media/work/royal-enfield/ice.jpg, alt: Players in action on the ice }
