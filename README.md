@@ -35,7 +35,7 @@ Search the repo for `[` to find them all:
 - Case images for AES, iFOREST, Fragmatic (gallery placeholders)
 - AES metric labels (3), Fragmatic outcome, Royal Enfield and Archies Nose case text
 - Team names, roles and portraits · open roles
-- Contact email, USA city, reply time · tech stack line
+- Reply time · tech stack line
 - Form delivery (`CONTACT_WEBHOOK_URL`) and Turnstile
 
 ## Credits

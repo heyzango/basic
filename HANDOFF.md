@@ -79,7 +79,7 @@ Full clicks for every step, plus staging: **HOSTING.md**.
 - AES metric labels for –54%, +60%, +64% (only "+49% pages per session" is confirmed)
 - Fragmatic outcome · Royal Enfield and Archies Nose case text and practice
 - Team names, roles, portraits · open roles
-- Contact email, USA city, reply-time promise · tech stack line
+- Reply-time promise · tech stack line
 - Project lines for Canon, BXL Digital, Gotomamma, Project Sneh
 
 **Copy written for the redesign and still awaiting the owner's sign-off:** service descriptions, principles, four-stage descriptions, "You get" lines, careers headline, contact intro.
@@ -91,7 +91,7 @@ Full clicks for every step, plus staging: **HOSTING.md**.
 - Showreel and stills are from the studio's own Royal Enfield Ice Hockey League footage.
 - The AES preview is the 9-second web cut of the AES brand film supplied by the studio (silent, re-encoded); the full film is not in the repo.
 - The iFOREST preview is the 5-second office loop supplied by the studio (audio removed).
-- Booking link: https://cal.com/basicshapes/30min · Studio: DLF Forum, DLF Cybercity, Phase III, Gurugram.
+- Booking link: https://cal.com/basicshapes/30min · Studio: DLF Forum, DLF Cybercity, Phase III, Gurugram · USA: Seattle · Email: someone@basicshapes.co.
 
 ## 8. How to pick this up as an agent
 

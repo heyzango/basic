@@ -33,7 +33,7 @@ const times = ['As soon as possible', '1–3 months', '3–6 months', 'Just expl
 
       <aside style="grid-column:10 / 13;margin-top:40px;display:flex;flex-direction:column;gap:24px;font-size:13px">
         <div class="rule"><p class="muted">Talk now</p><a href={site.calUrl} style="display:block;margin-top:4px;font-size:16px;font-weight:500">Book a 30-min call ↗</a></div>
-        <div class="rule--soft" style="padding-top:12px"><p class="muted">Email</p><p style="margin-top:4px">{site.email}</p></div>
+        <div class="rule--soft" style="padding-top:12px"><p class="muted">Email</p><p style="margin-top:4px"><a href={`mailto:${site.email}`}>{site.email}</a></p></div>
         <div class="rule--soft" style="padding-top:12px"><p class="muted">Studio</p><p style="margin-top:4px">{site.studio.line1}<br />{site.studio.line2}</p></div>
         <div class="rule--soft" style="padding-top:12px"><p class="muted">Time zones</p><p style="margin-top:4px">India · USA</p></div>
       </aside>

@@ -6,9 +6,9 @@
   "principle": "Human creativity. AI precision. Zero compromise.",
   "meta": { "practice": "Design + Engineering", "experience": "15+ years of practice" },
   "calUrl": "https://cal.com/basicshapes/30min",
-  "email": "[ hello@basicshapes.co ]",
+  "email": "someone@basicshapes.co",
   "replyTime": "[ within 24 hours ]",
-  "studio": { "line1": "DLF Forum, DLF Cybercity", "line2": "Phase III, Gurugram, India", "usa": "[ City ]" },
+  "studio": { "line1": "DLF Forum, DLF Cybercity", "line2": "Phase III, Gurugram, India", "usa": "Seattle" },
   "nav": [
     { "label": "Work", "href": "/work/", "key": "work" },
     { "label": "What We Do", "href": "/services/", "key": "services" },

@@ -12,7 +12,7 @@ import site from '../data/site.json';
       <div class="footer__col"><p>Work</p><a href="/work/">All work</a><a href="/work/aes/">AES</a><a href="/work/iforest/">iFOREST</a><a href="/work/fragmatic/">Fragmatic</a></div>
       <div class="footer__col"><p>What We Do</p><a href="/services/#brand">Brand</a><a href="/services/#web">Websites</a><a href="/services/#product">Products</a><a href="/approach/">How we work</a></div>
       <div class="footer__col"><p>Studio</p><a href="/studio/">About</a><a href="/studio/#team">Team</a><a href="/studio/#careers">Careers</a></div>
-      <div class="footer__col"><p>Contact</p><a href="/contact/">Start a project</a><a href={site.calUrl}>Book a 30-min call ↗</a><span style="opacity:.75">{site.email}</span></div>
+      <div class="footer__col"><p>Contact</p><a href="/contact/">Start a project</a><a href={site.calUrl}>Book a 30-min call ↗</a><a href={`mailto:${site.email}`} style="opacity:.75">{site.email}</a></div>
     </div>
     <div class="footer__bar"><span>Policies</span><span class="push">LinkedIn ↗</span><span style="opacity:.6">© {new Date().getFullYear()} BASICSHAPES</span></div>
   </div>
