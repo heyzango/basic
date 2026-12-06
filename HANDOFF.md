@@ -80,7 +80,6 @@ Full clicks for every step, plus staging: **HOSTING.md**.
 - Fragmatic outcome · Royal Enfield and Archies Nose case text and practice
 - Team names, roles, portraits · open roles
 - Contact email, USA city, reply-time promise · tech stack line
-- Client testimonial
 - Project lines for Canon, BXL Digital, Gotomamma, Project Sneh
 
 **Copy written for the redesign and still awaiting the owner's sign-off:** service descriptions, principles, four-stage descriptions, "You get" lines, careers headline, contact intro.
