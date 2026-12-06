@@ -1,0 +1,23 @@
+// Cloudflare Workers config. Two Workers deploy from this repo:
+//   basicshapes          ← branch `main`     → basicshapes.co / www.basicshapes.co
+//   basicshapes-staging  ← branch `staging`  → staging.basicshapes.co  (deploy command: npx wrangler deploy --env staging)
+// Domains are attached in the Cloudflare dashboard (Worker → Domains), not here.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "basicshapes",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": { "enabled": true },
+  "env": {
+    "staging": {
+      "name": "basicshapes-staging",
+      "workers_dev": true
+    }
+  }
+}

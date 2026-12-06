@@ -17,7 +17,7 @@ It replaces the current Readymag site at basicshapes.co.
 | **Code** | https://github.com/heyzango/basic (branch `main`) |
 | **Design canvas** | https://claude.ai/artifact/JbFCpC2uySYuKTpFXHJwr9 (all pages + phone/tablet previews) |
 | **Stack** | Astro 7, static output · Montserrat (self-hosted) · no database |
-| **Hosting (planned)** | Cloudflare Pages, free plan |
+| **Hosting** | Cloudflare Workers (static assets), free plan — Workers `basicshapes` (main) and `basicshapes-staging` (staging) |
 | **Domain** | basicshapes.co — registered at **GoDaddy** |
 | **Content editing** | Markdown/JSON in this repo, edited through Codex (see AGENTS.md) |
 
@@ -28,9 +28,9 @@ It replaces the current Readymag site at basicshapes.co.
 | Design (desktop, tablet, phone) | ✅ Done and approved on the canvas |
 | Code — all 13 pages | ✅ Built, `npm run build` passes |
 | Pushed to GitHub | ✅ `main` |
-| Cloudflare Pages project | ⏳ Not created yet |
-| Staging (`staging` branch → staging.basicshapes.co) | ⏳ Branch exists; domain + access not set up — see HOSTING.md §B |
-| Domain moved to Cloudflare DNS | ⏳ Not started |
+| Live site on Cloudflare (Worker `basicshapes`) | ✅ basicshapes.co is live |
+| Staging (`staging` branch → Worker `basicshapes-staging` → staging.basicshapes.co) | ⏳ Code ready; create the Worker, domain and Access — HOSTING.md §B |
+| Domain moved to Cloudflare DNS | ✅ Done (DNSSEC still to re-enable) |
 | Real content (images, team, metrics…) | ⏳ Placeholders — see section 6 |
 | Contact form delivery | ⏳ Handler exists, destination not set |
 
@@ -56,7 +56,8 @@ src/data/studio.json         team, clients, results, testimonial, careers
 src/lib/visuals.ts           interactive shape images (one variant per project/service)
 src/styles/global.css        all design tokens, grid, motion, breakpoints
 src/pages/                   page templates · src/components/ shared parts
-functions/api/contact.ts     contact form handler (Cloudflare Pages Function)
+worker/index.ts              contact form handler (Worker; runs only for /api/*)
+wrangler.jsonc               Cloudflare Workers config (production + staging env)
 public/media/                showreel video · public/media/work/<slug>/ project images
 public/_redirects            old Readymag URLs → new pages
 ```
@@ -64,19 +65,13 @@ public/_redirects            old Readymag URLs → new pages
 ## 5. Next steps, in order
 Full clicks for every step, plus staging: **HOSTING.md**.
 
-**A. Deploy (≈10 min)** — Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → `heyzango/basic`.
-Preset **Astro**, build `npm run build`, output `dist`, env var `NODE_VERSION=22`. Check the `*.pages.dev` address.
+**A–C. Deploy, DNS, domain** — ✅ done. basicshapes.co is live on Worker `basicshapes`.
 
-**B. Move DNS to Cloudflare** — Cloudflare → Onboard a domain → `basicshapes.co` → Free plan.
-Before switching, copy every **MX** and **TXT** record from GoDaddy so email keeps working.
-GoDaddy → Domain Portfolio → basicshapes.co → DNS → **DNSSEC** (turn off if on) → **Nameservers** → Change Nameservers → "I'll use my own nameservers" → paste Cloudflare's two → Save.
-
-**C. Connect the domain** — when Cloudflare shows the domain **Active**: Pages project → Custom domains → add `www.basicshapes.co` and `basicshapes.co`.
-Redirect rule: `basicshapes.co/*` → `https://www.basicshapes.co/${1}` (301).
+**Staging** — create Worker `basicshapes-staging` from this repo (branch `staging`, deploy command `npx wrangler deploy --env staging`), add `staging.basicshapes.co`, protect it with Access. HOSTING.md §B.
 
 **D. Switch off Readymag** — confirm the new site and old-URL redirects (`/aes/`, `/progress/`, `/about/`…), remove the domain from Readymag, delete leftover Readymag DNS records, cancel Readymag. Re-enable DNSSEC from Cloudflare (add its DS record in GoDaddy).
 
-**E. Before announcing** — set `CONTACT_WEBHOOK_URL` in Pages → Settings → Variables, add Cloudflare Turnstile to the form, turn on Web Analytics, fill the placeholders below.
+**E. Before announcing** — set the Secret `CONTACT_WEBHOOK_URL` on each Worker (Settings → Variables and Secrets), add Cloudflare Turnstile to the form, turn on Web Analytics, fill the placeholders below.
 
 ## 6. Placeholders to fill (search the repo for `[`)
 

@@ -4,7 +4,7 @@ Rules for Codex (and any coding agent) working in this repo. Read this before ev
 For project status, decisions and next steps, read **HANDOFF.md**.
 
 ## What this is
-The basicshapes.co website: a static Astro site deployed to Cloudflare Pages.
+The basicshapes.co website: a static Astro site deployed on Cloudflare Workers (static assets). Hosting and staging: **HOSTING.md**.
 Design language — **the BASICSHAPES style**: Swiss 12-column grid, monochrome (ink #151618 on paper #F5F5F3), Montserrat, lots of space.
 
 ## Where things live
@@ -18,7 +18,7 @@ Design language — **the BASICSHAPES style**: Swiss 12-column grid, monochrome 
 | Interactive shape images | `src/lib/visuals.ts` (variant name = `visual:` in content) |
 | Colours, spacing, type, motion, breakpoints | `src/styles/global.css` (tokens at the top) |
 | Page layouts | `src/pages/**` · shared parts in `src/components/` · shell in `src/layouts/Base.astro` |
-| Contact form handling | `functions/api/contact.ts` (Cloudflare Pages Function) |
+| Contact form handling | `worker/index.ts` (runs only for `/api/*`; config in `wrangler.jsonc`) |
 | Old URL redirects | `public/_redirects` |
 
 The content schema is enforced in `src/content.config.ts` — a case study with a missing or wrong field fails the build. Keep it that way.
@@ -48,4 +48,5 @@ The content schema is enforced in `src/content.config.ts` — a case study with 
 npm install        # once
 npm run dev        # local preview at http://localhost:4321
 npm run build      # must pass before every PR
+npx wrangler dev --env ""   # after a build: test the Worker + contact form locally
 ```
