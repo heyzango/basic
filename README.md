@@ -34,7 +34,7 @@ Video and images live in `public/media/`. If the library grows past a few hundre
 Search the repo for `[` to find them all:
 - Case images for AES, iFOREST, Fragmatic (gallery placeholders)
 - AES metric labels (3), Fragmatic outcome, Royal Enfield and Archies Nose case text
-- Team names, roles and portraits · open roles
+- Open roles
 - Reply time · tech stack line
 - Form delivery (`CONTACT_WEBHOOK_URL`) and Turnstile
 

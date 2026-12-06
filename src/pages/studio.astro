@@ -31,8 +31,11 @@ import s from '../data/studio.json';
       <h2 class="h2">Senior designers and engineers, working across India and the USA.</h2>
       {s.team.map((t) => (
         <div class="span3">
-          {t.photo ? <div class="media r-45"><img src={t.photo} alt={t.name} loading="lazy" /></div> : <div class="ph r-45">[ Portrait ]</div>}
-          <p style="margin-top:10px;font-size:13px">{t.name}<br /><span class="muted">{t.role}</span></p>
+          {t.photo ? <div class="media r-45"><img src={t.photo} alt={`Portrait of ${t.name}`} width="640" height="800" loading="lazy" /></div> : <div class="ph r-45">[ Portrait ]</div>}
+          <p class="team__meta">
+            <span>{t.name}<br /><span class="muted">{t.role}<br />{t.location}</span></span>
+            {t.linkedin && <a href={t.linkedin} target="_blank" rel="noopener" aria-label={`${t.name} on LinkedIn`}>LinkedIn ↗</a>}
+          </p>
         </div>
       ))}
     </div>

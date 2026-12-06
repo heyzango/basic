@@ -78,7 +78,7 @@ Full clicks for every step, plus staging: **HOSTING.md**.
 - Real images for AES, iFOREST, Fragmatic (gallery slots)
 - AES metric labels for –54%, +60%, +64% (only "+49% pages per session" is confirmed)
 - Fragmatic outcome · Royal Enfield and Archies Nose case text and practice
-- Team names, roles, portraits · open roles
+- Open roles
 - Reply-time promise · tech stack line
 - Project lines for Canon, BXL Digital, Gotomamma, Project Sneh
 

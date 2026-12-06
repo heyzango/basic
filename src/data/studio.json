@@ -2,10 +2,10 @@
   "statement": "We work as an extended team for startups, mid-sized companies and design agencies.",
   "quote": { "text": "Design is not what we make. Design is what we make possible.", "by": "Brian Collins" },
   "team": [
-    { "name": "[ Name ]", "role": "[ Founder / Creative Director ]", "photo": "" },
-    { "name": "[ Name ]", "role": "[ Design Lead ]", "photo": "" },
-    { "name": "[ Name ]", "role": "[ Engineering Lead ]", "photo": "" },
-    { "name": "[ Name ]", "role": "[ Product Designer ]", "photo": "" }
+    { "name": "Zango", "role": "Product & UX", "location": "India", "photo": "/media/team/zango.webp", "linkedin": "https://www.linkedin.com/in/zango/" },
+    { "name": "Inder", "role": "Branding & Communication", "location": "India", "photo": "/media/team/inder.webp", "linkedin": "https://www.linkedin.com/in/inderstellar/" },
+    { "name": "Gagan (GG) S.", "role": "Project Manager", "location": "Seattle, USA", "photo": "/media/team/gagan.webp", "linkedin": "https://www.linkedin.com/in/gagandeepkohli/" },
+    { "name": "Vidhatanand", "role": "Fractional AI CTO", "location": "India", "photo": "/media/team/vidhatanand.webp", "linkedin": "https://www.linkedin.com/in/vidhatanand/" }
   ],
   "clients": ["AES", "iFOREST", "Fragmatic", "Royal Enfield", "Archies Nose", "Canon", "BXL Digital", "Gotomamma", "Project Sneh", "OpenSense Labs (partner)"],
   "careers": { "headline": "Designers who code. Engineers who care how it looks.", "roles": "[ Open roles ]" },
