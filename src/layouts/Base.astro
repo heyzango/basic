@@ -1,13 +1,47 @@
 ---
 import '@fontsource-variable/montserrat';
 import '../styles/global.css';
+import { getCollection } from 'astro:content';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { siteGraph, webPage, breadcrumbs, type Crumb } from '../lib/seo';
 
-interface Props { title?: string; description?: string; active?: string; image?: string }
-const { title, description = 'BASICSHAPES — brand, websites and digital products, designed and engineered by one team. India | USA.', active = '', image = '/media/showreel-poster.jpg' } = Astro.props;
-const fullTitle = title ? `${title} — BASICSHAPES` : 'BASICSHAPES — Designed fast. Delivered faster.';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props {
+  title?: string;          // page title; " — BASICSHAPES" is appended
+  description?: string;
+  active?: string;
+  image?: string;          // social share image (site path)
+  imageAlt?: string;
+  noindex?: boolean;       // utility pages (404, form confirmation)
+  pageType?: string;       // schema.org WebPage subtype
+  crumbs?: Crumb[];        // breadcrumb trail below Home
+  schema?: object[];       // extra JSON-LD nodes for this page
+}
+const DEFAULT_TITLE = 'BASICSHAPES — Brand, websites and digital products';
+const DEFAULT_DESC = 'BASICSHAPES designs and builds brands, websites and digital products — one team, from first sketch to production. Gurugram, India and Seattle, USA.';
+const {
+  title, description = DEFAULT_DESC, active = '', image = '/media/brand/og-default.png',
+  imageAlt = 'BASICSHAPES — Designed fast. Delivered faster, baby.',
+  noindex = false, pageType, crumbs = [], schema = [],
+} = Astro.props;
+const fullTitle = title ? `${title} — BASICSHAPES` : DEFAULT_TITLE;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(image, Astro.site).href;
+const ogImageIsDefault = image === '/media/brand/og-default.png';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const knowsAbout = [...new Set(services.flatMap((s) => [...s.data.design, ...s.data.build]))];
+const jsonLd = noindex ? null : {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...siteGraph(knowsAbout),
+    webPage({ path: Astro.url.pathname, title: fullTitle, description, type: pageType, image, hasBreadcrumb: crumbs.length > 0 }),
+    ...(crumbs.length ? [breadcrumbs(crumbs)] : []),
+    ...schema,
+  ],
+};
+// JSON.stringify drops undefined; escape "<" so content can never close the script tag.
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
 ---
 <!doctype html>
 <html lang="en">
@@ -16,13 +50,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BASICSHAPES" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
+    {!noindex && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    {ogImageIsDefault && <><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></>}
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={imageAlt} />
     <meta name="theme-color" content="#F5F5F3" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/media/brand/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={jsonLdText} />}
   </head>
   <body>
     <a class="sr-only" href="#main">Skip to content</a>

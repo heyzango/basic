@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import Visual from '../components/Visual.astro';
 import Cta from '../components/Cta.astro';
 import a from '../data/approach.json';
+import { clip } from '../lib/seo';
 ---
-<Base title="How We Work" active="approach" description="Find the shape first. Then build it fast — the BASICSHAPES approach.">
+<Base title="How We Work: approach and ways in" active="approach" description={clip(`Find the shape first. Then build it fast. ${a.intro}`)} crumbs={[{ name: 'How We Work', path: '/approach/' }]}>
   <section class="sec--first">
     <div class="wrap grid stack-24">
       <p class="label">How we work<br /><span class="muted">Approach</span></p>

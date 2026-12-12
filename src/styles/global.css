@@ -38,6 +38,7 @@ button { font: inherit; color: inherit; }
 .sec--tight { padding-top: 160px; }
 .sec--first { padding-top: 64px; }
 .label { grid-column: 1 / 4; font-size: 12px; }
+h2.label { font-weight: inherit; } /* section labels that are also headings: same look as <p class="label"> */
 .spacer { grid-column: 1 / 4; }
 .body { grid-column: 4 / 13; }
 .span3 { grid-column: span 3; }
@@ -128,7 +129,9 @@ button { font: inherit; color: inherit; }
 /* Leave (reverse): dots glide home first, then the word fades back in over them. */
 .baby__txt { display: inline-block; transition: opacity 600ms ease 900ms, filter 600ms ease 900ms; }
 .baby__p { position: absolute; border-radius: 50%; background: var(--ink); opacity: 0; pointer-events: none; transition: transform 1100ms cubic-bezier(.65, 0, .35, 1) calc(var(--dl) * .5), opacity 600ms ease calc(1000ms + var(--dl) * .3); }
-.baby__p > i { display: block; width: 100%; height: 100%; border-radius: 50%; background: inherit; animation: bsBob var(--bd) ease-in-out infinite alternate; }
+.baby__p > i { display: block; width: 100%; height: 100%; border-radius: 50%; background: inherit; animation: bsBob var(--bd) ease-in-out calc(var(--dl) * -9) infinite alternate; animation-play-state: paused; }
+/* Bob only while the dots are on screen (hover + the reverse fade). 468 always-running animations cost ~2–3 s of main-thread work on load. */
+.baby.is-live .baby__p > i { animation-play-state: running; }
 /* Enter: the word blurs out as the dots lift away. */
 .baby:hover .baby__txt { opacity: 0; filter: blur(6px); transition: opacity 350ms ease, filter 350ms ease; }
 .baby:hover .baby__p { opacity: 1; transform: translate(var(--dx), var(--dy)); transition: transform 1400ms var(--ease) var(--dl), opacity 450ms ease var(--dl); }

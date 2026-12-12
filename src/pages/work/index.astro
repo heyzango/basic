@@ -4,12 +4,18 @@ import Base from '../../layouts/Base.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import Cta from '../../components/Cta.astro';
 import site from '../../data/site.json';
+import { SITE_URL } from '../../lib/seo';
 
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 const layout = [['w1', 'r-43'], ['w2', 'r-45'], ['w3', 'r-45'], ['w4', 'r-1610'], ['w5', 'r-43']];
+const itemList = {
+  '@type': 'ItemList',
+  name: 'Selected work',
+  itemListElement: work.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/work/${w.id}/`, name: `${w.data.client} — ${w.data.short}` })),
+};
 const filters = [['all', 'All'], ['web', 'Websites'], ['product', 'Products'], ['progress', 'In progress']];
 ---
-<Base title="Work" active="work" description="Selected work by BASICSHAPES — AES, iFOREST, Fragmatic, Royal Enfield and more.">
+<Base title="Work: selected case studies" active="work" description="Selected work: investor experience for AES, climate intelligence for iFOREST, a 0→1 SaaS for Fragmatic, Royal Enfield’s Ice Hockey League and more." pageType="CollectionPage" crumbs={[{ name: 'Work', path: '/work/' }]} schema={[itemList]}>
   <section class="sec--first">
     <div class="wrap grid stack-40" style="align-items:end">
       <p class="label">Work<br /><span class="muted">Selected projects</span></p>
