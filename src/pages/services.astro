@@ -6,10 +6,23 @@ import Cta from '../components/Cta.astro';
 import site from '../data/site.json';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const origin = new URL('/', Astro.site).href;
+const serviceSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': services.map(({ data }) => ({
+    '@type': 'Service',
+    '@id': origin + 'services/#' + data.anchor,
+    name: data.name,
+    description: data.summary,
+    url: origin + 'services/#' + data.anchor,
+    provider: { '@id': origin + '#organization' }
+  }))
+}).replace(/</g, '\\u003c');
 const work = await getCollection('work');
 const nameOf = (slug: string) => work.find((w) => w.id === slug)?.data.client ?? slug;
 ---
-<Base title="What We Do" active="services" description="Brand, websites and digital products — designed and engineered under one roof.">
+<Base title="Brand, Website & Digital Product Services" active="services" description="Brand, websites and digital products — designed and engineered under one roof.">
+  <script type="application/ld+json" set:html={serviceSchema} />
   <section class="sec--first">
     <div class="wrap grid stack-24">
       <p class="label">What we do<br /><span class="muted">Services</span></p>

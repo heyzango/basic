@@ -8,7 +8,7 @@ const { active = '' } = Astro.props;
     <nav class="nav" aria-label="Primary">
       {site.nav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
     </nav>
-    <a class="logo" href="/" aria-label="BASICSHAPES home"><b>BASICSHAPES™</b> <span>India <i aria-hidden="true">|</i> USA</span></a>
+    <a class="logo" href="/" aria-label="BASICSHAPES™ India USA home"><b>BASICSHAPES™</b> <span>India <i aria-hidden="true">|</i> USA</span></a>
     <p class="header-meta">{site.meta.practice}<br /><span class="muted">{site.meta.experience}</span></p>
     <a class="header-cta btn btn--sm" href="/contact/">Start a Project <span aria-hidden="true">↗</span></a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="menu" data-menu-open>Menu <span aria-hidden="true"></span></button>
