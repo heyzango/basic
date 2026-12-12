@@ -13,3 +13,16 @@
 /fragmatic/   /work/fragmatic/        301
 /royalenfield  /work/royal-enfield/   301
 /royalenfield/ /work/royal-enfield/   301
+
+# Canonical trailing slash: permanent (301) instead of the platform's default temporary 307.
+# Add a line here when you add a page or case study.
+/work                  /work/                  301
+/services              /services/              301
+/approach              /approach/              301
+/studio                /studio/                301
+/contact               /contact/               301
+/work/aes              /work/aes/              301
+/work/royal-enfield    /work/royal-enfield/    301
+/work/iforest          /work/iforest/          301
+/work/fragmatic        /work/fragmatic/        301
+/work/archies-nose     /work/archies-nose/     301

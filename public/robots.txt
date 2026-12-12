@@ -1,2 +1,32 @@
+# robots.txt — www.basicshapes.co
+# Policy: search engines and AI search/answer crawlers may crawl the whole public site.
+# Model-training crawlers are listed separately so that choice can be changed on its own.
+
+# 1. All crawlers, including Googlebot and Bingbot (Google AI Overviews and Bing/Copilot use these)
 User-agent: *
 Allow: /
+Disallow: /api/
+
+# 2. AI search and answer crawlers — they index or fetch pages to cite and link to them
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# 3. AI model-training crawlers — currently ALLOWED (owner decision).
+#    To opt out of training only, change "Allow: /" below to "Disallow: /".
+#    Search and answer visibility (group 2, and Googlebot/Bingbot) is not affected by this group.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.basicshapes.co/sitemap.xml

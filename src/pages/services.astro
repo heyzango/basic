@@ -4,12 +4,23 @@ import Base from '../layouts/Base.astro';
 import Visual from '../components/Visual.astro';
 import Cta from '../components/Cta.astro';
 import site from '../data/site.json';
+import { ORG_ID, SITE_URL } from '../lib/seo';
 
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const work = await getCollection('work');
 const nameOf = (slug: string) => work.find((w) => w.id === slug)?.data.client ?? slug;
+const serviceNodes = services.map((s) => ({
+  '@type': 'Service',
+  '@id': `${SITE_URL}/services/#${s.data.anchor}`,
+  name: s.data.name,
+  serviceType: s.data.name,
+  description: s.data.summary,
+  url: `${SITE_URL}/services/#${s.data.anchor}`,
+  provider: { '@id': ORG_ID },
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: `${s.data.name} — design and build`, itemListElement: [...s.data.design, ...s.data.build].map((n) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: n } })) },
+}));
 ---
-<Base title="What We Do" active="services" description="Brand, websites and digital products — designed and engineered under one roof.">
+<Base title="What We Do: brand, websites and products" active="services" description="Brand, websites and digital products, designed and engineered under one roof: strategy and identity, websites from one page to seventeen sites, SaaS from 0→1." crumbs={[{ name: 'What We Do', path: '/services/' }]} schema={serviceNodes}>
   <section class="sec--first">
     <div class="wrap grid stack-24">
       <p class="label">What we do<br /><span class="muted">Services</span></p>

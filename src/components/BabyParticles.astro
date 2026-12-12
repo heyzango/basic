@@ -11,3 +11,11 @@ const style = (d: number[]) =>
   `--dx:${d[3]}em;--dy:${d[4]}em;--dl:${d[5]}ms;--bx:${d[6]}em;--by:${d[7]}em;--bd:${d[8]}s`;
 ---
 <span class="baby"><span class="baby__txt">baby.</span>{particles.map((d) => <span class="baby__p" aria-hidden="true" style={style(d)}><i></i></span>)}</span>
+<script>
+  // Run the dots' bob animation only while they can be seen: from hover until the reverse fade ends (~1.9 s).
+  document.querySelectorAll<HTMLElement>('.baby').forEach((el) => {
+    let t: number | undefined;
+    el.addEventListener('pointerenter', () => { clearTimeout(t); el.classList.add('is-live'); });
+    el.addEventListener('pointerleave', () => { clearTimeout(t); t = window.setTimeout(() => el.classList.remove('is-live'), 2000); });
+  });
+</script>

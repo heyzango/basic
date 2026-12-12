@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Visual from '../../components/Visual.astro';
 import Cta from '../../components/Cta.astro';
+import { caseDescription, isPlaceholder, ORG_ID, SITE_URL } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
@@ -13,8 +14,24 @@ const { entry, index, next, nextIndex } = Astro.props;
 const d = entry.data;
 const num = (n: number) => String(n + 1).padStart(2, '0');
 const stills = d.stills ?? [];
+const caseNode = {
+  '@type': 'CreativeWork',
+  '@id': `${SITE_URL}/work/${entry.id}/#case-study`,
+  name: `${d.client} — ${d.title}`,
+  headline: d.title,
+  abstract: d.line,
+  description: isPlaceholder(d.overview) ? d.line : d.overview,
+  url: `${SITE_URL}/work/${entry.id}/`,
+  genre: 'Case study',
+  keywords: [d.tag, d.short].join(', '),
+  creator: { '@id': ORG_ID },
+  about: { '@type': 'Organization', name: d.client },
+  image: d.cover || d.poster ? `${SITE_URL}${d.cover ?? d.poster}` : undefined,
+  mainEntityOfPage: { '@id': `${SITE_URL}/work/${entry.id}/#webpage` },
+  creativeWorkStatus: d.status === 'in-progress' ? 'In progress' : 'Published',
+};
 ---
-<Base title={`${d.client} case study`} active="work" description={d.line} image={d.poster ?? d.cover}>
+<Base title={`${d.client} case study: ${d.short}`} active="work" description={caseDescription(d)} image={d.cover ?? d.poster} imageAlt={d.coverAlt ?? `${d.client} — ${d.short}`} crumbs={[{ name: 'Work', path: '/work/' }, { name: d.client, path: `/work/${entry.id}/` }]} schema={[caseNode]}>
   <section class="sec--first">
     <div class="wrap grid stack-40">
       <p class="label"><a class="muted" href="/work/">← All work</a><br /><br />Case {num(index)}<br /><span class="muted">{d.client} · {d.status === 'in-progress' ? 'In progress' : 'Case study'}</span></p>
@@ -47,11 +64,11 @@ const stills = d.stills ?? [];
   </section>
 
   <section class="sec--tight">
-    <div class="wrap grid stack-24"><p class="label">01<br /><span class="muted">Overview</span></p><p class="big" style="grid-column:4 / 12">{d.overview}</p></div>
+    <div class="wrap grid stack-24"><h2 class="label">01<br /><span class="muted">Overview</span></h2><p class="big" style="grid-column:4 / 12">{d.overview}</p></div>
   </section>
 
   <section class="sec--tight">
-    <div class="wrap grid stack-24"><p class="label">02<br /><span class="muted">Approach</span></p>
+    <div class="wrap grid stack-24"><h2 class="label">02<br /><span class="muted">Approach</span></h2>
       <div style="grid-column:4 / 12">{d.approach.map((a, i) => <div style="display:grid;grid-template-columns:48px 1fr;gap:16px;border-top:1px solid var(--ink);padding:14px 0;font-size:16px;line-height:1.4"><span class="small muted">{String(i + 1).padStart(2, '0')}</span><span>{a}</span></div>)}</div>
     </div>
   </section>
@@ -66,7 +83,7 @@ const stills = d.stills ?? [];
     </section>
   ) : d.outcome && (
     <section class="sec--tight">
-      <div class="wrap grid stack-24"><p class="label">03<br /><span class="muted">Outcome</span></p><p class="big" style="grid-column:4 / 12">{d.outcome}</p></div>
+      <div class="wrap grid stack-24"><h2 class="label">03<br /><span class="muted">Outcome</span></h2><p class="big" style="grid-column:4 / 12">{d.outcome}</p></div>
     </section>
   )}
 

@@ -4,8 +4,9 @@ import Visual from '../components/Visual.astro';
 import Cta from '../components/Cta.astro';
 import site from '../data/site.json';
 import s from '../data/studio.json';
+import { clip, teamGraph } from '../lib/seo';
 ---
-<Base title="Studio" active="studio" description={s.statement}>
+<Base title="Studio and team" active="studio" description={clip(`${s.statement} Design and engineering from Gurugram, India and ${site.studio.usa}, USA. Team: ${s.team.map((t) => t.name).join(', ')}.`)} pageType="AboutPage" crumbs={[{ name: 'Studio', path: '/studio/' }]} schema={teamGraph()}>
   <section class="sec--first">
     <div class="wrap grid" style="row-gap:48px">
       <p class="label">Studio<br /><span class="muted">About</span></p>
