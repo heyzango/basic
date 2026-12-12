@@ -35,6 +35,14 @@ The content schema is enforced in `src/content.config.ts` — a case study with 
 9. **Every change must pass `npm run build`** before you finish. Run it.
 10. **Branch → staging → main.** Branch from `staging`, open the PR into `staging` (reviewed at staging.basicshapes.co), then open `staging` → `main` to go live. Never push straight to `main` unless asked.
 
+## SEO and AI discoverability (see docs/SEO-AIO-AUDIT.md)
+- `sitemap.xml` and `llms.txt` are generated from the content collections — don't hand-edit them; new case studies appear automatically.
+- Page titles, descriptions, breadcrumbs and JSON-LD are passed to `Base.astro` from each page; schema builders live in `src/lib/seo.ts`. Structured data may only state what the site states — never invent profiles, dates, ratings or addresses.
+- Never let `[ Placeholder ]` copy reach a `<title>`, meta description, JSON-LD or `llms.txt` (`isPlaceholder()` guards case studies).
+- Utility pages (404, form confirmations) get `noindex` on `<Base>`.
+- New page or case study: add its slashless 301 to `public/_redirects` (e.g. `/work/new-case  /work/new-case/  301`).
+- AI crawler policy lives in `public/robots.txt`: search/answer bots and training bots are separate groups — change only the group you mean to.
+
 ## Common tasks
 - **Add a case study:** copy `src/content/work/aes.md` → `src/content/work/<slug>.md`, fill the fields, set `order`, add images to `public/media/`, run the build.
 - **Feature on Home:** set `featured: true` (Home shows the first 4 by `order`).
