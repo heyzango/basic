@@ -11,3 +11,20 @@ const style = (d: number[]) =>
   `--dx:${d[3]}em;--dy:${d[4]}em;--dl:${d[5]}ms;--bx:${d[6]}em;--by:${d[7]}em;--bd:${d[8]}s`;
 ---
 <span class="baby"><span class="baby__txt">baby.</span>{particles.map((d) => <span class="baby__p" aria-hidden="true" style={style(d)}><i></i></span>)}</span>
+<script>
+  // Keep the original bobbing phase and let the last dot fade before stopping.
+  document.querySelectorAll<HTMLElement>('.baby').forEach((word) => {
+    let stop: number | undefined;
+    word.addEventListener('mouseenter', () => {
+      clearTimeout(stop);
+      if (!word.classList.contains('particles-active')) {
+        word.style.setProperty('--phase', `-${performance.now()}ms`);
+      }
+      word.classList.add('particles-active');
+    });
+    word.addEventListener('mouseleave', () => {
+      // Reverse opacity ends at 1000ms + 0.3 × delay + 600ms.
+      stop = window.setTimeout(() => word.classList.remove('particles-active'), 1800);
+    });
+  });
+</script>

@@ -1,4 +1,5 @@
 # BASICSHAPES search readiness · 12 December 2026
+See the [staging follow-up](staging-followup.md) for the latest mobile measurements and regression results.
 
 The candidate is local on `seo/verified`, based on staging 856ac5e. This is an alternative to [PR 1](https://github.com/heyzango/basic/pull/1). Review one implementation before merging. Applying both would duplicate metadata, crawler directives and sitemap work. The working baseline and production branch 62d427d have identical trees. No deployment or account settings changed.
 
@@ -14,7 +15,7 @@ The candidate is local on `seo/verified`, based on staging 856ac5e. This is an a
 | P2 | One implicit policy for all bots | Separate AI search and training groups while retaining existing allow policy. |
 | P2 | Production mobile LCP identified the showreel | Rejected a poster preload after a slower mobile lab result. No animation, playback, font, caching or image encoding changes. |
 | P2 | Apex served duplicate 200s | Existing www canonicals retained. Host redirects need edge review. See [HTTP evidence](technical.md). |
-| P2 | Lighthouse flagged logo accessible naming and desktop target size | Review separately with accessibility and design owners. No interface changes here. |
+| P2 | Lighthouse flagged logo accessible naming and desktop target size | Logo naming corrected in follow-up. Desktop target geometry retained to preserve the layout. |
 
 ## AI discovery and semantics
 
