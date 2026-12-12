@@ -3,11 +3,14 @@ import '@fontsource-variable/montserrat';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { organization, website, pageSchema } from '../lib/seo';
 
-interface Props { title?: string; description?: string; active?: string; image?: string }
-const { title, description = 'BASICSHAPES — brand, websites and digital products, designed and engineered by one team. India | USA.', active = '', image = '/media/showreel-poster.jpg' } = Astro.props;
-const fullTitle = title ? `${title} — BASICSHAPES` : 'BASICSHAPES — Designed fast. Delivered faster.';
-const canonical = new URL(Astro.url.pathname, Astro.site);
+interface Props { title?: string; description?: string; active?: string; image?: string; noindex?: boolean; schema?: Record<string, unknown>[] }
+const { title, description = 'BASICSHAPES — brand, websites and digital products, designed and engineered by one team. India | USA.', active = '', image = '/media/showreel-poster.jpg', noindex = false, schema = [] } = Astro.props;
+const fullTitle = title ? `${title} — BASICSHAPES` : 'BASICSHAPES — Brand, Websites & Digital Product Design';
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const graph = { '@context': 'https://schema.org', '@graph': [organization, website, pageSchema(canonical.href, fullTitle, description), ...schema] };
+const jsonLd = JSON.stringify(graph).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -16,11 +19,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <script type="application/ld+json" is:inline set:html={jsonLd} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="BASICSHAPES" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(image, Astro.site)} />
     <meta name="theme-color" content="#F5F5F3" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>

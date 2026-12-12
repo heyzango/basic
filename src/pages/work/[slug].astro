@@ -14,7 +14,7 @@ const d = entry.data;
 const num = (n: number) => String(n + 1).padStart(2, '0');
 const stills = d.stills ?? [];
 ---
-<Base title={`${d.client} case study`} active="work" description={d.line} image={d.poster ?? d.cover}>
+<Base title={`${d.client} case study`} active="work" description={d.line} image={d.poster ?? d.cover} schema={[{ "@type": "CreativeWork", name: d.title, description: d.line, url: new URL(`/work/${entry.id}/`, Astro.site).href, creator: { "@id": "https://www.basicshapes.co/#organization" } }]}>
   <section class="sec--first">
     <div class="wrap grid stack-40">
       <p class="label"><a class="muted" href="/work/">← All work</a><br /><br />Case {num(index)}<br /><span class="muted">{d.client} · {d.status === 'in-progress' ? 'In progress' : 'Case study'}</span></p>

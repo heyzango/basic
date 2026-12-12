@@ -9,7 +9,7 @@ const services = (await getCollection('services')).sort((a, b) => a.data.order -
 const work = await getCollection('work');
 const nameOf = (slug: string) => work.find((w) => w.id === slug)?.data.client ?? slug;
 ---
-<Base title="What We Do" active="services" description="Brand, websites and digital products — designed and engineered under one roof.">
+<Base title="What We Do" active="services" description="Brand, websites and digital products — designed and engineered under one roof." schema={services.map(({ data }) => ({ "@type": "Service", name: data.name, description: data.summary, url: new URL(`/services/#${data.anchor}`, Astro.site).href, provider: { "@id": "https://www.basicshapes.co/#organization" } }))}>
   <section class="sec--first">
     <div class="wrap grid stack-24">
       <p class="label">What we do<br /><span class="muted">Services</span></p>
