@@ -3,6 +3,7 @@ order: 4
 client: Fragmatic
 title: Personalization, from 0→1.
 line: "From 0→1: a real-time personalization SaaS product"
+description: "How BASICSHAPES designed Fragmatic, a SaaS product that helps B2B teams personalize web experiences in real time."
 short: Personalization SaaS, 0→1
 tag: Product
 category: product

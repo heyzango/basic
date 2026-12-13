@@ -10,6 +10,7 @@ const work = defineCollection({
     client: z.string(),
     title: z.string(),                       // case-page headline
     line: z.string(),                        // one-line project description
+    description: z.string().optional(),    // search and social preview only
     short: z.string(),                       // short caption on cards
     tag: z.string(),                         // e.g. "Web · Design system"
     category: z.enum(['web', 'product', 'brand']),

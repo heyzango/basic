@@ -3,6 +3,7 @@ order: 1
 client: AES
 title: Energy leadership. Investor clarity.
 line: Turning energy leadership into a high-performing investor experience
+description: "How BASICSHAPES and OpenSense Labs redesigned the AES website to help investors navigate a complex digital ecosystem."
 short: Investor experience
 tag: Web · Design system
 category: web

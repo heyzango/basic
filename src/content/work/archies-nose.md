@@ -3,6 +3,7 @@ order: 5
 client: Archies Nose
 title: Networking, community first.
 line: Networking, reimagined as a community-first, AI-powered experience
+description: "Archies Nose explores how AI can support community networking. The BASICSHAPES product case study is in progress."
 short: Community networking
 tag: In progress
 category: product
