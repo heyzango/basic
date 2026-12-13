@@ -79,6 +79,7 @@ for file in root.rglob('*.html'):
     page = Page(file)
     m = page.meta
     assert m['canonical'] == m['og:url'] == [url] and not m['robots'], url
+    assert 70 <= len(m["description"][0]) <= 160, url
     for key, seen in [('title', titles), ('description', descriptions)]:
         assert len(m[key]) == 1 and m[key][0].strip() and m[key][0] not in seen, (url, key)
         seen.add(m[key][0])

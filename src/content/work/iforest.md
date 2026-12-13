@@ -3,6 +3,7 @@ order: 3
 client: iFOREST
 title: Climate intelligence, made clear.
 line: Making climate intelligence clear, credible and actionable
+description: "See how BASICSHAPES reorganized climate and policy research on the iFOREST website around the themes readers need to explore."
 short: Climate intelligence
 tag: Web · Content
 category: web

@@ -3,6 +3,7 @@ order: 2
 client: Royal Enfield
 title: Royal Enfield Ice Hockey League.
 line: Royal Enfield Ice Hockey League
+description: "The Royal Enfield Ice Hockey League project is part of the BASICSHAPES portfolio. The full case study is in progress."
 short: Ice Hockey League
 tag: In progress
 category: brand
