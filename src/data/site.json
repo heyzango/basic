@@ -17,7 +17,7 @@
     { "label": "Contact", "href": "/contact/", "key": "contact" }
   ],
   "alsoWorkedWith": ["Canon", "BXL Digital", "Gotomamma", "Project Sneh"],
-  "stack": "[ Frameworks, CMS and platforms you ship on ]",
+  "stack": "Design: Figma · Front end: React, Next.js, Astro · CMS: Drupal, WordPress, Sanity",
   "showreel": {
     "poster": "/media/hero/royal-enfield-cover.jpg",
     "caption": "Royal Enfield",
