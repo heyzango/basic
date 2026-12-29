@@ -30,7 +30,9 @@ const layout = [['w1', 'r-43'], ['w2', 'r-45'], ['w3', 'r-45'], ['w4', 'r-1610']
         </div>
       </div>
       <figure class="hero__reel media">
-        <video src={site.showreel.src} poster={site.showreel.poster} autoplay muted loop playsinline preload="auto" aria-label={`Showreel: ${site.showreel.caption}`}></video>
+        <video poster={site.showreel.poster} autoplay muted loop playsinline preload="auto" aria-label={`Showreel: ${site.showreel.caption}`}>
+          {site.showreel.sources.map((s) => <source src={s.src} type={s.type} media={s.media} />)}
+        </video>
         <figcaption><span>{site.showreel.caption}</span><span style="opacity:.75">Showreel</span></figcaption>
       </figure>
     </div>
