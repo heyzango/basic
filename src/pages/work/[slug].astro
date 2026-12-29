@@ -40,6 +40,8 @@ const stills = d.stills ?? [];
           <video src={d.video} poster={d.poster} autoplay muted loop playsinline aria-label={`${d.client} film`}></video>
           {d.videoCaption && <figcaption class="film-cap"><span>{d.videoCaption}</span><span style="opacity:.75">Preview</span></figcaption>}
         </figure>
+      ) : d.cover ? (
+        <figure class="media r-169" style="grid-column:1 / 13;margin:0"><img src={d.cover} alt={d.coverAlt ?? ''} decoding="async" /></figure>
       ) : (
         <div style="grid-column:1 / 13"><Visual variant={d.visual} ratio="r-169" label={`${d.client} — ${d.short}`} /></div>
       )}
