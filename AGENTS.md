@@ -40,7 +40,7 @@ The content schema is enforced in `src/content.config.ts` — a case study with 
 - **Feature on Home:** set `featured: true` (Home shows the first 4 by `order`).
 - **Add a film preview to a case:** put a silent 10–20 s loop (≤ 3 MB, H.264) and a poster in `public/media/work/<slug>/`, then set `video`, `poster` and `videoCaption` in the case file. It plays on the case's card and as the case hero (full-width if the case has fewer than two `stills`).
 - **Hero "baby." particles:** markup in `src/components/BabyParticles.astro`, dot data in `src/data/baby-particles.json` (traced from Montserrat Medium at the hero's tracking). If the headline font, weight or tracking changes, the dots must be re-traced.
-- **Swap the showreel:** replace `public/media/showreel.mp4` + `showreel-poster.jpg` (vertical 4:5–9:16 works best) and update `showreel.caption` in `site.json`.
+- **Swap the hero showreel:** run `scripts/encode-hero.sh <master.mp4> <name>` (vertical 9:16 master, 1080×1920 or larger). It writes three files to `public/media/hero/`: AV1 1080 (Chrome, Firefox, Android, newer Apple devices), H.264 720 (phones without AV1) and H.264 1080 (fallback), plus a poster. Point `showreel.sources` and `showreel.poster` in `site.json` at the new files and update `showreel.caption`. Use **new file names** for every swap: `/media/*` is cached as immutable. The hero film is the one exception to the 3 MB video rule; keep the AV1 file under ~8 MB.
 - **Add a team member:** add an entry to `team` in `studio.json` and the photo to `public/media/team/`.
 
 ## Commands

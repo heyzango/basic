@@ -18,5 +18,13 @@
   ],
   "alsoWorkedWith": ["Canon", "BXL Digital", "Gotomamma", "Project Sneh"],
   "stack": "[ Frameworks, CMS and platforms you ship on ]",
-  "showreel": { "src": "/media/showreel.mp4", "poster": "/media/showreel-poster.jpg", "caption": "Royal Enfield Ice Hockey League" }
+  "showreel": {
+    "poster": "/media/hero/royal-enfield-poster.jpg",
+    "caption": "Royal Enfield",
+    "sources": [
+      { "src": "/media/hero/royal-enfield-1080-av1.mp4", "type": "video/mp4; codecs=\"av01.0.08M.10\"" },
+      { "src": "/media/hero/royal-enfield-720-h264.mp4", "type": "video/mp4; codecs=\"avc1.64001F\"", "media": "(max-width: 820px)" },
+      { "src": "/media/hero/royal-enfield-1080-h264.mp4", "type": "video/mp4; codecs=\"avc1.640032\"" }
+    ]
+  }
 }
